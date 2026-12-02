@@ -73,6 +73,69 @@ class ExistingFeatureFlowTests(TestCase):
 
         self.assertRedirects(response, reverse('home:home'))
 
+    def test_member_dashboard_defaults_to_the_shared_workspace_and_counts_all_members(self):
+        owner = get_user_model().objects.create_user(
+            username='teamowner',
+            password='Vault-password-281!',
+        )
+        shared_workspace = Workspace.objects.create(name='Shared Studio', owner=owner)
+        Membership.objects.create(
+            user=owner,
+            workspace=shared_workspace,
+            role=Membership.Role.OWNER,
+        )
+        Membership.objects.create(
+            user=self.user,
+            workspace=shared_workspace,
+            role=Membership.Role.MEMBER,
+        )
+
+        personal_workspace = Workspace.objects.create(name='Personal Vault', owner=self.user)
+        Membership.objects.create(
+            user=self.user,
+            workspace=personal_workspace,
+            role=Membership.Role.OWNER,
+        )
+        self.client.session['active_workspace_id'] = personal_workspace.pk
+        self.client.session.save()
+
+        response = self.client.get(reverse('home:home'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['workspace'], shared_workspace)
+        self.assertEqual(response.context['member_count'], 2)
+        self.assertContains(response, '2 <span class="text-base text-mute">/ 5</span>')
+
+    def test_manual_workspace_selection_is_preserved(self):
+        shared_workspace = Workspace.objects.create(name='Shared Studio', owner=self.user)
+        Membership.objects.create(
+            user=self.user,
+            workspace=shared_workspace,
+            role=Membership.Role.OWNER,
+        )
+        other_user = get_user_model().objects.create_user(username='teammate')
+        Membership.objects.create(
+            user=other_user,
+            workspace=shared_workspace,
+            role=Membership.Role.MEMBER,
+        )
+        personal_workspace = Workspace.objects.create(name='Personal Vault', owner=self.user)
+        Membership.objects.create(
+            user=self.user,
+            workspace=personal_workspace,
+            role=Membership.Role.OWNER,
+        )
+
+        response = self.client.post(
+            reverse('home:workspace-switch'),
+            {'workspace_id': personal_workspace.pk},
+        )
+
+        self.assertRedirects(response, reverse('home:home'))
+        response = self.client.get(reverse('home:home'))
+        self.assertEqual(response.context['workspace'], personal_workspace)
+        self.assertEqual(response.context['member_count'], 1)
+
     def test_owner_invite_respects_five_member_limit(self):
         workspace = Workspace.objects.create(name='Nightfall', owner=self.user)
         Membership.objects.create(

@@ -505,73 +505,6 @@ textarea:focus-visible {
   min-height: 36px !important;
 }
 
-/* SQL Insights and other table-like screens remain legible on small screens. */
-.page {
-  width: min(100%, var(--page-width));
-  margin: 0 auto;
-  padding: clamp(28px, 5vw, 56px) var(--content-gutter) 64px;
-}
-
-.page-header {
-  align-items: flex-start;
-  margin-bottom: 28px;
-}
-
-.page-kicker {
-  margin: 0;
-  color: var(--brass);
-  font-size: .68rem;
-  font-weight: 650;
-  letter-spacing: .14em;
-}
-
-.page-title {
-  margin-top: 6px;
-  font-size: clamp(1.8rem, 3vw, 2.3rem);
-  font-weight: 680;
-}
-
-.page-description {
-  font-size: .9rem;
-  line-height: 1.6;
-}
-
-.insights-section {
-  padding: 0 18px 18px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-}
-
-.insights-header {
-  min-height: 58px;
-}
-
-.insights-header h2 {
-  font-size: .95rem;
-}
-
-.insights-grid {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.sql-console {
-  background: color-mix(in srgb, var(--page) 86%, #000);
-}
-
-.query-grid th {
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-.query-grid td {
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
 @media (min-width: 1100px) {
   .site-header__bar {
     gap: clamp(12px, 1.5vw, 24px);
@@ -646,14 +579,6 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .page {
-    padding: 28px 18px 42px;
-  }
-
-  .page-header {
-    flex-direction: column;
-  }
-
   .entry-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -664,16 +589,6 @@ textarea:focus-visible {
     grid-column: 1 / -1;
   }
 
-  .insights-section {
-    padding: 0 12px 12px;
-  }
-
-  .insights-header {
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: center;
-    padding: 12px 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -98,7 +98,7 @@ class HomeView(LoginRequiredMixin, TemplateView):
             if context['total_entries']
             else 0
         )
-        context['member_count'] = Membership.objects.filter(workspace=workspace).count()
+        context['member_count'] = workspace.member_count
 
         return context
 
@@ -107,6 +107,7 @@ class WorkspaceSwitchView(LoginRequiredMixin, TemplateView):
     def post(self, request, *args, **kwargs):
         workspace = get_object_or_404(Workspace, pk=request.POST.get('workspace_id'), members=request.user)
         request.session['active_workspace_id'] = workspace.pk
+        request.session['active_workspace_manually_selected'] = True
         next_url = request.POST.get('next', '')
         if next_url and url_has_allowed_host_and_scheme(
             url=next_url,
@@ -132,6 +133,7 @@ class WorkspaceCreateView(LoginRequiredMixin, CreateView):
                 role=Membership.Role.OWNER,
             )
         self.request.session['active_workspace_id'] = workspace.pk
+        self.request.session['active_workspace_manually_selected'] = True
         messages.success(self.request, 'Vault created.')
         return redirect('home:home')
 

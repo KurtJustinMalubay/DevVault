@@ -9,6 +9,7 @@ class AuthenticationFlowTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(
             username='maker',
+            email='maker@example.com',
             password='Vault-password-281!',
         )
 
@@ -16,6 +17,15 @@ class AuthenticationFlowTests(TestCase):
         response = self.client.post(
             reverse('login:login'),
             {'username': self.user.username, 'password': 'Vault-password-281!'},
+        )
+
+        self.assertRedirects(response, reverse('home:home'))
+        self.assertEqual(int(self.client.session['_auth_user_id']), self.user.pk)
+
+    def test_login_accepts_email_address_case_insensitively(self):
+        response = self.client.post(
+            reverse('login:login'),
+            {'username': 'MAKER@EXAMPLE.COM', 'password': 'Vault-password-281!'},
         )
 
         self.assertRedirects(response, reverse('home:home'))

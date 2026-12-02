@@ -36,7 +36,7 @@
         <input type="hidden" name="next" value="{{ next }}">
 
         <div>
-          <label for="{{ form.username.id_for_label }}" class="mb-1.5 block text-sm text-ink">Username</label>
+          <label for="{{ form.username.id_for_label }}" class="mb-1.5 block text-sm text-ink">Username or email</label>
           {{ form.username }}
           {% for error in form.username.errors %}<p class="mt-1 text-xs text-coral">{{ error }}</p>{% endfor %}
         </div>

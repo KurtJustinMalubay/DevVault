@@ -6,8 +6,8 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load variables from a local .env file and force override any existing terminal session variables
-load_dotenv(BASE_DIR / '.env', override=True)
+# Keep environment-provided values authoritative over local .env values.
+load_dotenv(BASE_DIR / '.env')
 
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-devvault-prelim-exam-change-me')
 
