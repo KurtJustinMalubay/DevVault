@@ -40,7 +40,11 @@
             {% for workspace in user_workspaces %}<option value="{{ workspace.pk }}" {% if active_workspace.pk == workspace.pk %}selected{% endif %}>{{ workspace.name }}</option>{% endfor %}
           </select>
         </form>
-        <a href="{% url 'home:workspace-create' %}" class="text-lg text-brass hover:text-brass-soft" title="Create vault" aria-label="Create vault">+</a>
+        <a href="{% url 'home:workspace-create' %}" class="text-lg text-brass hover:text-brass-soft" title="Create vault" aria-label="Create vault">
+          <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false">
+            <path d="M10 4v12M4 10h12" />
+          </svg>
+        </a>
       </div>
       <nav class="site-nav hidden items-center gap-8 md:flex" aria-label="Main navigation">
         <a href="{% url 'home:home' %}" class="nav-link text-sm text-ink hover:text-brass transition" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
