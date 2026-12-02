@@ -176,6 +176,24 @@ class ExistingFeatureFlowTests(TestCase):
         self.assertContains(response, 'Clear filters')
         self.assertNotContains(response, 'Start with one useful entry')
 
+    def test_entries_logs_generated_join_sql(self):
+        workspace = Workspace.objects.create(name='Nightfall', owner=self.user)
+        Membership.objects.create(
+            user=self.user,
+            workspace=workspace,
+            role=Membership.Role.OWNER,
+        )
+
+        with self.assertLogs('django', level='INFO') as captured:
+            response = self.client.get(reverse('home:entries'))
+
+        self.assertEqual(response.status_code, 200)
+        output = '\n'.join(captured.output)
+        self.assertIn('=== DJANGO ORM JOIN SQL ===', output)
+        self.assertIn('home_workspace', output)
+        self.assertIn('auth_user', output)
+        self.assertIn('profile_profile', output)
+
     def test_empty_vault_offers_first_entry_creation(self):
         workspace = Workspace.objects.create(name='Nightfall', owner=self.user)
         Membership.objects.create(

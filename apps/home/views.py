@@ -1,3 +1,5 @@
+import logging
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -11,6 +13,9 @@ from django.views.generic import CreateView, DeleteView, DetailView, ListView, T
 from .forms import CommentForm, EntryForm, WorkspaceForm, WorkspaceInviteForm
 from .models import Comment, Entry, Membership, Workspace
 from .workspaces import get_active_workspace
+
+
+logger = logging.getLogger('django')
 
 
 class WorkspaceAccessMixin(LoginRequiredMixin):
@@ -203,16 +208,14 @@ class EntryListView(WorkspaceAccessMixin, ListView):
             and getattr(getattr(self.request.user, 'settings', None), 'hide_resolved_entries', False)
         ):
             queryset = queryset.exclude(status=Entry.Status.RESOLVED)
-        print("\n=== DJANGO ORM JOIN SQL ===")
-        print(queryset.query)
+        logger.info('=== DJANGO ORM JOIN SQL ===\n%s', queryset.query)
 
         if commented == '1':
             commented_entry_ids = Comment.objects.filter(
                 entry__workspace=workspace,
             ).values('entry_id')
             queryset = queryset.filter(id__in=Subquery(commented_entry_ids))
-            print("\n=== DJANGO ORM SUBQUERY SQL ===")
-            print(queryset.query)
+            logger.info('=== DJANGO ORM SUBQUERY SQL ===\n%s', queryset.query)
         return queryset
 
     def get_context_data(self, **kwargs):
