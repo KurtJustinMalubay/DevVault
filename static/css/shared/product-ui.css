@@ -57,7 +57,7 @@ main h2 {
 .site-header__bar {
   min-height: 68px;
   height: auto;
-  gap: clamp(12px, 2vw, 28px);
+  gap: clamp(12px, 1.5vw, 20px);
 }
 
 .site-brand {
@@ -73,8 +73,13 @@ main h2 {
 }
 
 .workspace-controls {
-  flex: 0 1 190px;
+  flex: 0 0 auto;
   min-width: 0;
+  gap: 8px;
+}
+
+.workspace-controls form {
+  flex: 0 1 160px;
 }
 
 .workspace-controls form,
@@ -83,26 +88,28 @@ main h2 {
 }
 
 .workspace-controls select {
-  width: 100%;
-  max-width: 160px;
-  height: 38px;
-  padding: 0 32px 0 12px;
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 32px 0 14px;
   border-color: var(--line);
-  border-radius: 9px;
+  border-radius: 10px;
   background-color: var(--surface);
   font-size: .8rem;
 }
 
 .workspace-controls > a {
   display: grid;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   place-items: center;
+  padding: 0;
   border: 1px solid color-mix(in srgb, var(--brass) 40%, var(--line));
-  border-radius: 9px;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--brass) 8%, var(--surface));
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
@@ -507,7 +514,7 @@ textarea:focus-visible {
 
 @media (min-width: 1100px) {
   .site-header__bar {
-    gap: clamp(12px, 1.5vw, 24px);
+    gap: clamp(12px, 1.5vw, 20px);
   }
 }
 
